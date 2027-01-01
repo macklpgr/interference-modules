@@ -70,7 +70,7 @@ def module_check():
 
 
 # Linear forms are vectors in the following order, with constant term last.
-names = "s1 s2 s3 u v w t h1 h2 h3 ac b one".split()
+names = "s1 s2 s3 u v w t h1 h2 h3 ac b a c bc ab diff one".split()
 
 
 class Form(tuple):
@@ -86,7 +86,7 @@ class Form(tuple):
 
 def entropy_check():
     # ac denotes H(a+c), b denotes H(b). All entropies are normalized.
-    s1, s2, s3, u, v, w, t, h1, h2, h3, ac, b, unit = (
+    s1, s2, s3, u, v, w, t, h1, h2, h3, ac, b, a, c, bc, ab, diff, unit = (
         Form(int(i == j) for j in range(len(names))) for i in range(len(names))
     )
     # Every term is a nonnegative slack: right side minus left side.
@@ -99,9 +99,18 @@ def entropy_check():
     r1, r2, r3 = 2*unit-s1-u, 2*unit-s2-v, 2*unit-s3-w
     slack = combined + r1 + 2*r2 + r3 + (h1-s1) + (h2-s2) + 3*(h3-s3)
     require(slack == 10*unit - 4*s1 - 3*s2 - 4*s3)
-    pair12, pair23 = 2*unit-s1-s2, 2*unit-s2-s3
-    require(slack + pair12 + pair23 == 14*unit - 5*(s1+s2+s3))
-    print("Slack identities verified. Sum bound 14/5.")
+    gain_a = a+v-h1+u-h3-t
+    gain_c = c+u+v-2*h3-t
+    gain_ab = ab+u-h2-t
+    alt = (u+v+w-h2-h3-bc-a) + (bc+v-h3-t) + gain_a + 2*row1
+    alt += 3*r2+r3+(h1-s1)+(h2-s2)+3*(h3-s3)
+    require(alt == 10*unit-3*s1-4*s2-4*s3)
+    tao = 3*diff-ab-a-b
+    last = 3*(u+v+w-h1-h2-diff-c)+tao+gain_a+third+gain_ab+3*gain_c
+    last += 6*row1+3*r1+8*r2+3*r3+4*(h1-s1)+5*(h2-s2)+8*(h3-s3)
+    require(last == 34*unit-13*s1-13*s2-11*s3)
+    require(2*slack + 2*alt + last == 74*unit - 27*(s1+s2+s3))
+    print("Slack identities verified. Sum bound 74/27.")
 
 
 if __name__ == "__main__":

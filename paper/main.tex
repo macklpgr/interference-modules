@@ -49,7 +49,7 @@
 {\fontsize{23}{27}\selectfont\bfseries When are pairwise bounds sharp for\\
 constant MIMO interference channels?\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+{\color{slate}Mack Grenfell\hfill v1.1.0 \enspace 1 January 2027\par}
 \vspace{15pt}
 Two users joined by an invertible interference link share at most $m$ degrees of
 freedom when every terminal has $m$ antennas. When do these pairwise constraints
@@ -97,7 +97,7 @@ inequality controls both steps.
 For semisimple algebras the test reduces to ranks of idempotents. A
 three-user example with two antennas shows what this reduction can miss
 when the algebra contains a nonzero nilpotent ideal. The idempotent
-inequalities pass, yet the sum is at most $14/5$ instead of the pairwise
+inequalities pass, yet the sum is at most $74/27$ instead of the pairwise
 maximum of three.
 
 \newpage
@@ -751,7 +751,7 @@ except $g_{32}=-I+J$. Set
 At the half point the inequalities $\rk([I\ \ D_i]E)\ge \rk(E)/2$ hold
 for all idempotents over the component algebra in two arguments.
 The module test fails and every achievable tuple satisfies
-$d_1+d_2+d_3\le14/5$.
+$d_1+d_2+d_3\le74/27$.
 \end{proposition}
 \begin{proof}
 The unit edges form a spanning tree of the six-cycle. The algebra
@@ -810,13 +810,46 @@ $s_1+u\le1+t$. Adding \eqref{first} and \eqref{next} gives
  2(s_1+u-1)\le 2t\le 3u+2v+w-h_1-h_2-3h_3 .
 \]
 Cancel $2u$, then use $h_i\ge s_i$ and $(u,v,w)\le(2-s_1,2-s_2,2-s_3)$
-coordinatewise. This yields $4s_1+3s_2+4s_3\le10$. Add the pair bounds
-for $(1,2)$ and $(2,3)$ to get $5(s_1+s_2+s_3)\le14$. The inequality
-passes to the boxes and closure in \eqref{formula}.
+coordinatewise. This yields $4s_1+3s_2+4s_3\le10$.
+
+Put $L=u+v+w$. Two further versions of \eqref{first} are
+\[
+ H(b+c)+H(a)\le L-h_2-h_3,\qquad
+ H(a-b)+H(c)\le L-h_1-h_2 .
+\]
+For the first use $(A+C)-(I+J)(A-B+JB)=B+C-JA$ and condition
+on $A$. The two terms on the left of this identity are independent
+given $A$, with conditional entropies $h_3,h_2$ since $J^2=0$.
+For the second use $(A+C)-(I-J)(B+C)=A-B+JB+JC$ and condition on
+$C$, giving conditional entropies $h_1,h_2$. For each lower bound
+retain the second coordinate, then reveal the other two inputs as
+in \eqref{first}.
+
+By \eqref{dp}, adding $a$ to $b+c$ with $c$ as the reference, or
+adding $c$ to $a$ and then $b$ with $c$ as the reference, gives
+\[
+ t\le H(b+c)+v-h_3,\qquad t\le H(a)+v-h_1+u-h_3 .
+\]
+Thus $2t\le2u+3v+w-h_1-h_2-3h_3$. Using $s_1+u\le1+t$ gives $3s_1+4s_2+4s_3\le10$.
+
+Finally $t\le H(a+b)+u-h_2$ and $t\le H(c)+u+v-2h_3$ by
+\eqref{dp}. For independent $a,b$, Tao's sum--difference inequality
+\cite[(23)]{Tao} gives
+\[
+ H(a+b)+H(a)+H(b)\le3H(a-b).
+\]
+Add the bounds on $t$ starting at $H(a+b),H(a),H(b)$ and three
+copies of the bound starting at $H(c)$. Substitution gives
+\[
+ 6t\le 9u+8v+3w-4h_1-5h_2-8h_3.
+\]
+Eliminating $t,u,v,w,h_i$ as above gives $13s_1+13s_2+11s_3\le34$.
+Adding twice each of the two earlier inequalities yields
+$27(s_1+s_2+s_3)\le74$. The bound survives closure in~\eqref{formula}.
 \end{proof}
 
 \topic{Scope and checks}
-We do not claim sharpness of $14/5$. The script
+We do not claim sharpness of $74/27$. The script
 \texttt{check/check.py} verifies the two dimensions and the linear combination
 of inequalities in Proposition~\ref{gap} by exact arithmetic. The entropy
 inequalities and general criterion have written proofs. The whole-region
@@ -847,5 +880,7 @@ See also their \href{https://www.mins.ee.ethz.ch/research/downloads/dof_addendum
 \bibitem{ZW} M. Zamanighomi and Z. Wang, Multiple-antenna interference network
 with receive antenna joint processing and real interference alignment,
 \href{https://arxiv.org/abs/1304.4567v2}{arXiv:1304.4567v2} (2014).
+\bibitem{Tao} T. Tao, Sumset and inverse sumset theory for Shannon entropy,
+\href{https://arxiv.org/abs/0906.4387}{arXiv:0906.4387} (2009).
 \end{thebibliography}
 \end{document}
