@@ -1,0 +1,90 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking extension/ReceiverSpace.lean
+Checking extension/Evaluation.lean
+Checking extension/ReceiverEvaluation.lean
+'Interference.tuple_received' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.evaluation_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/MimoEntropy.lean
+'Mimo.Weights.shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.tao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.shared_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.shared_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.shared_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.six_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.three_t_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.Experiment.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.sum_dof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/RelationEntropy.lean
+'Interference.presentation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ReceiverConverse.lean
+'Interference.profile_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.receiver_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ExactEntropy.lean
+Checking extension/PresentationValues.lean
+'Interference.exact_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.presentation_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.free_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/AdditiveValues.lean
+'Interference.remaining_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.additive_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/AntennaAlgebra.lean
+Checking extension/BlockRanks.lean
+'Interference.Antenna.proper_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.idempotent_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/AntennaModules.lean
+Checking extension/ChainTypes.lean
+'Interference.Antenna.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ModuleGap.lean
+'Interference.Antenna.dim_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.weighted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.module_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/AntennaExample.lean
+'Interference.Antenna.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.act_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.inverse_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.projection_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.noncommuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.regular_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.simple_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.distinct_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.propositionSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/BoxDimension.lean
+'Interference.box_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.copies_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/CharacterLaws.lean
+'Interference.transfer_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.exact_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ChainWeights.lean
+'Interference.Antenna.radical_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.chain_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/PairReceiver.lean
+'Interference.Antenna.dimension_at_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SaturatedOutput.lean
+'Interference.quotient_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.shared_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/HalfPoint.lean
+'Interference.Antenna.no_half_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SlotRank.lean
+'Interference.rank_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SlotMaps.lean
+'Interference.outputs_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.no_shrinking' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/InterferenceModules.lean
+'Interference.transfer_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.free_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.exact_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.shared_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.no_shrinking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.chain_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.idempotent_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.dimension_at_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.weighted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.no_half_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interference.Antenna.propositionSix' depends on axioms: [propext, Classical.choice, Quot.sound]

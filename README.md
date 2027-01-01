@@ -20,6 +20,12 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 Lean now derives 74/27 from arbitrary independent finite input laws. The proof includes the shared-input estimates, Tao’s sum–difference inequality, normalization and passage to the closure. Applying this bound to the Gaussian channel still uses the finite-entropy formula in the constant interference paper. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
 
+## Further Lean results
+
+Lean proves the idempotent inequalities, module obstruction and 74/27 sum bound in Proposition 6 for the finite-entropy region. The auxiliary no_half_profile implication has incompatible entropy hypotheses even without the profile. Proposition 6 uses independent bounds. The transfer to Gaussian rates uses the separate constant-interference theorem. There is no formal bridge between the two projects yet. The general characterization in Theorems 1 and 2 remains incomplete in Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
+
 ## Provenance
 
 OpenAI Codex developed the arguments and wrote the paper under Mack Grenfell’s direction. The manuscript has received AI checks. No human mathematical verification or peer review is claimed. Corrections and references to prior work are welcome in [Issues](https://github.com/macklpgr/interference-modules/issues).
