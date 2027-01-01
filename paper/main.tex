@@ -1,0 +1,851 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={When are pairwise bounds sharp for constant MIMO interference channels?},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Developed and written with OpenAI Codex under Mack Grenfell's direction. No human mathematical review or peer review.},
+ pdfkeywords={MSC 2020 94A40, degrees of freedom, finite representation type, interference alignment},
+ linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Pairwise bounds for constant MIMO interference channels}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\topic}[1]{\par\medskip\noindent{\color{coal}\textbf{#1.}}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{coal}#1}{#1}}}
+\renewcommand{\refname}{\texorpdfstring{\color{coal}References}{References}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.075}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries When are pairwise bounds sharp for\\
+constant MIMO interference channels?\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{15pt}
+Two users joined by an invertible interference link share at most $m$ degrees of
+freedom when every terminal has $m$ antennas. When do these pairwise constraints
+describe the whole region? We give a criterion for fixed real channels whose
+normalized interference algebras have finite representation type. It assigns
+nonnegative weights to indecomposable modules and tests how much of each
+module can reach a given real subspace at a receiver. The criterion uses the
+finite-entropy formula of Grenfell \cite[Theorem~1]{G} as a preprint input.\par
+\endgroup
+
+\sect{The pairwise region}
+There are $K$ independent transmitter--receiver pairs. In each use of the
+memoryless channel the receivers observe
+\[
+             Y_i=\sum_{j=1}^K A_{ij} X_j+Z_i,\qquad X_j,Y_i\in V=\R^m .
+\]
+The matrices are constant and known to all terminals. The noises are independent
+standard Gaussians. Each receiver wants its own message. There is no cooperation
+or feedback. Use average error and average squared norm at most $P$ per use at
+each transmitter. Write $\cD$ for the limiting capacity region after division by
+$\tfrac12\log_2 P$ as $P\to\infty$. The limit is in Hausdorff distance \cite{G}.
+
+Assume each $A_{ij}$ with $i\ne j$ is zero or invertible. Put
+\[
+ \cP=\{d\in[0,m]^K : d_i+d_j\le m\ \text{if } i\ne j,\ A_{ij}\ne0\}.
+\]
+\begin{theorem}[Pairwise region]\label{whole}
+Suppose all direct matrices are invertible and the interference algebras
+satisfy the finite representation type hypothesis of Section~\ref{test}. Then
+$\cD=\cP$ if and only if the weights in \eqref{mass}--\eqref{budget} exist
+for $d_i=m/2$ at every user.
+\end{theorem}
+\noindent The test allows arbitrary missing cross links. It also applies to singular
+direct matrices for the narrower question of attaining a specified tuple with
+equality on every interference edge. The list of possible integer dimensions
+in the test is finite. We give no procedure to find all realizable lists for
+arbitrary real data.
+
+The weights have two roles. In the converse, they record how much entropy
+remains when independent copies of a transmitter's input are observed
+through systems of linear relations. In the construction, they specify how
+many message coordinates to allocate to each module. The same subspace
+inequality controls both steps.
+
+For semisimple algebras the test reduces to ranks of idempotents. A
+three-user example with two antennas shows what this reduction can miss
+when the algebra contains a nonzero nilpotent ideal. The idempotent
+inequalities pass, yet the sum is at most $14/5$ instead of the pairwise
+maximum of three.
+
+\newpage
+\sect{The module test}\label{test}
+Use a bipartite graph with row vertices $R_i$, column vertices $C_j$ and
+edges $R_iC_j$ for $i\ne j$ with $A_{ij}\ne0$. Multiply block rows on the left
+and block columns on the right by invertible real matrices to make all gains
+on a spanning forest identities. Starting at each root, solve successively for
+the next multiplier. Write $g_{ij}$ for the normalized cross gains and $D_i$
+for the normalized direct gains.
+
+These changes preserve $\cD$. Indeed invertible coordinate changes give input
+ellipsoids and positive definite noise covariances. Bound the ellipsoids between
+balls and the covariances above and below by scalar multiples of the identity.
+Adding independent noise degrades each marginal channel. Rescaling to unit
+noise thus bounds the region between the original regions at two constant
+multiples of $P$, with identical normalized limits.
+
+Fix $d\in\cP$ with equality on every edge. Each component $B$ has one value
+$h_B$, equal to $d_j$ at a column $C_j$ and $m-d_i$ at a row $R_i$. This
+includes isolated vertices. Write $B_i$ and $C_i^*$ for the components of
+$R_i$ and $C_i$ respectively. In particular $h_{B_i}+h_{C_i^*}=m$.
+
+\topic{Algebra hypothesis}
+Let $A_B\subseteq M_m(\R)$ be the unital rational algebra generated by the
+gains on $B$, closed under inverses of elements invertible on $V$. One may
+also include the projections of Section~\ref{admit} in this closure. Assume
+$A_B$ is a finite product of algebras each finite-dimensional over a central
+field and of finite representation type. Thus each factor has only finitely
+many isomorphism classes of nonzero indecomposable finite-dimensional left
+modules. List one $T$ per class, with other factors acting by zero. Write $F_T$
+for its factor's field and $a_T=\dim_{F_T}T$. The field need not act by real
+scalar matrices. A tree or isolated vertex has algebra $\Q I$.
+
+\topic{Receiver test}
+Group the arguments of $L_i=[I\ \ D_i]$ by their components $B_i,C_i^*$.
+For a participating $B$ let $L_{iB}$ be the corresponding block, with $p_B$
+arguments. If the components agree there is one block with $p_B=2$.
+Otherwise each has $p_B=1$. For real $U\le V$ set
+\[
+ K_{iT}(U)=\{z\in T^{p_B}: L_{iB} f^{[p_B]}(z)\in U
+                 \text{ for every } f\in\Hom_{A_B}(T,V)\}.
+\]
+The same $f$ acts on every argument. Precomposition with scalar multiplication
+on $T$ gives $F_T$-linearity of this subspace. The maps $f$ respect the whole component
+algebra. Their space is real and finite-dimensional, since the images of
+finitely many module generators determine each map.
+
+\begin{theorem}[Edge equalities]\label{main}
+Under the algebra hypothesis, with arbitrary direct matrices, $d\in\cD$
+if and only if there are real $c_T\ge0$ such that
+\begin{align}
+ \sum_{T\text{ in }B} c_T a_T &= h_B &&\text{for each component } B, \label{mass}\\
+ \sum_{B\text{ at }i}\ \sum_{T\text{ in }B} c_T\dim_{F_T}K_{iT}(U)
+ &\le \dim_\R U &&\text{for every }i,\ U\le V. \label{budget}
+\end{align}
+\end{theorem}
+
+\newpage
+\sect{The entropy input and the half point}\label{finite}
+For independent finite-support inputs $X_j\in V$ in normalized coordinates, put
+\[
+ S_i=\sum_{j\ne i}g_{ij}X_j,\qquad O_i=S_i+D_iX_i,\qquad
+ N=\max_{i,\ell} H((O_i)_\ell).
+\]
+All entropies are discrete, in bits. Our input from the preprint
+\cite[Theorem~1]{G} is the finite-entropy formula
+\begin{equation}\label{formula}
+ \cD=\overline{\{0\}\cup\bigcup_{N>0}\prod_i[0,s_i]},
+ \qquad s_i=\frac{H(O_i)-H(S_i)}{N}.
+\end{equation}
+Here the union runs over the indicated input laws. The numerator is
+$I(X_i;O_i)$, so $s_i N\le H(X_i)$. On an edge $R_iC_j$, independence
+and invertibility give $H(S_i)\ge H(X_j)$. Since $H(O_i)\le mN$ this proves
+$\cD\subseteq\cP$.
+
+\begin{proof}[Proof of Theorem~\ref{whole} assuming Theorem~\ref{main}]
+The half point belongs to $\cP$. Conversely suppose it belongs to $\cD$.
+Each vertex of $\cP$ has entries in $\{0,m/2,m\}$. Indeed take the undirected
+graph of tight pairs among the entries strictly between $0$ and $m$. No such entry has
+a tight pair with an endpoint value. On a bipartite component, including a
+singleton, small alternating perturbations of either sign preserve feasibility.
+This contradicts extremality. An odd cycle forces all values in its component
+to equal $m/2$.
+
+Keep only the users assigned $m/2$ at a given vertex. Silencing others
+preserves the half rates, since adding back independent interference degrades
+each remaining observation and cannot decrease any scalar entropy in
+\eqref{formula}. Users assigned $m$ have only zero neighbours. They can
+operate simultaneously on their invertible direct channels at $m$ degrees
+of freedom each. Time sharing gives the polytope.
+\end{proof}
+For a fully connected network with $K\ge3$, attaining sum $Km/2$ is
+equivalent to attaining the half point. Equality in the sum of all pair
+bounds forces equality in each one.
+
+\topic{Prior work}
+Zamanighomi and Wang \cite[Corollary~2]{ZW} give this pairwise region for
+almost all fully connected equal-antenna channels. Stotz and B\"olcskei give
+a vector information-dimension formula for the sum almost everywhere and
+for rational matrices \cite[Theorems~3--4]{SBV}, and a scalar entropy formula
+with converse almost everywhere and for algebraic cross coefficients
+\cite[Theorem~3]{SBE}. Their addendum to \cite{SBV}, \S III.E,
+Proposition~1, rules out the half point for fully connected rational
+three-user parallel channels when the first direct gain in their standard
+form is constant across subchannels. For scalar channels, G\"ul et al.\ \cite[Theorem~1]{Gul}
+give a scaled injectivity condition sufficient for all matrices and necessary
+almost everywhere. Grenfell \cite[Theorem~5]{G} gives the scalar half-point
+criterion for every topology. Here the fixed matrix gains can fail to commute.
+Our test concerns exact coefficients under the algebra hypothesis.
+
+\topic{How the test is used}
+For each receiver record the integers $\dim U$ and
+$\dim_{F_T}K_{iT}(U)$ jointly as $U$ varies. The latter lie between zero
+and $p_B a_T$. Once the realizable lists are known, the remaining problem
+is linear feasibility in the weights, with the same weights at all receivers.
+Even $U=0$ can matter. A nonzero tuple sent to zero by every allowed map
+forces the weight of its type to vanish. Section~\ref{simple} reduces the
+test to idempotents for semisimple algebras. Section~\ref{example} shows
+why more modules can be needed.
+
+\newpage
+\sect{Entropy at a tight edge}\label{admit}
+For necessity, take experiments in \eqref{formula} with $s_i\ge d_i-o(1)$.
+Errors $o(N)$ are relative to $N$ along this sequence, even if $N$ stays
+bounded or tends to zero. If $d=0$ there are no edges and \eqref{mass}--\eqref{budget}
+hold with weight $m$ on each isolated row and zero on each column.
+Otherwise the experiments exist with $N>0$. On an edge $R_iC_j$,
+\[
+ (d_j-o(1))N\le H(X_j)\le H(S_i)\le(m-d_i+o(1))N .
+\]
+Thus each incident column has entropy $h_B N+o(N)$ and every nonempty
+row has $H(S_i)=h_{B_i}N+o(N)$ and $H(O_i)=mN+o(N)$. For any real
+linear $P$ on the output of such a row,
+\begin{equation}\label{project}
+ H(PO_i)\ge(\rk P)N-o(N).
+\end{equation}
+Indeed $m-\rk P$ original coordinates complete $P$ to an injection.
+
+\topic{Comparing inputs}
+In a component with at least two columns write $h=h_B$.
+Among laws of entropy $hN+o(N)$ write $X\sim Y$ when $H(X-Y)=hN+o(N)$,
+always taking independent representatives. As in \cite[Section~9]{G},
+\[
+ H(X-Z)+H(Y)\le H(X-Y,Y-Z)\le H(X-Y)+H(Y-Z).
+\]
+Keep $X-Z$ and condition the remaining difference further on $X,Z$. This
+gives transitivity. Symmetry then gives self-equivalence of any related law.
+For independent copies $X_1,X_2,Z$ of a self-equivalent law,
+\[
+ H(X_1+X_2)\le H(X_1-Z+X_2)\le 2H(X_1-Z)-H(Z).
+\]
+The last step uses data processing for the information about $X_2$.
+Hence $X\sim -X$. Two columns meeting at a tree row along tree edges have
+$X\sim -Y$ by the row bound, so $X\sim Y$. Tree paths relate all columns to
+one reference law $X$. Every non-tree edge shares its row with a tree edge. Comparing
+those two terms and using invariance under common invertible maps gives
+$X\sim gX$ for every gain $g$ in the component.
+
+\topic{Replacing a sum}
+For independent $X,Y,W$ and a real linear $L$,
+\begin{equation}\label{dp}
+ 0\le H(LX+LY+W)-H(LX+W)\le H(X+Y)-H(X).
+\end{equation}
+The middle difference is information about $Y$, obtained by processing
+$X+Y$ through $L$ and adding independent noise $W$. For equivalent inputs
+$X,Y$ we have $H(X+Y)=hN+o(N)$ by the sign rule above. Applying
+\eqref{dp} in both orders compares $H(LX+W)$ and $H(LY+W)$ up to $o(N)$
+through the common sum $LX+LY+W$. A row's entire interference can be replaced by a
+single independent reference copy, even after projection and addition of
+independent terms. Keep one tree input first, since all other terms together
+increase its entropy by only $o(N)$ before projection. In a component with
+one column each nonempty row already sees just that input with gain $I$.
+
+\newpage
+\topic{Closure under matrix operations}
+Call a matrix $a$ admissible if
+$H(X+aY)=H(X)+o(N)$ for independent copies of the reference law in a
+component with at least two columns. This holds for $0,\pm I$ and all edge
+gains. For admissible $a,b$ and independent copies $X_1,X_2,Y$,
+\[
+ I(Y;X_1+aY,X_2+bY)
+ \le H(X_1+aY)+H(X_2+bY)-2H(X)=o(N).
+\]
+Adding the observations gives entropy at most $H(X_1+X_2)+o(N)$.
+Dropping the independent $X_2$ proves admissibility of $a+b$. For products,
+with $X,Y,Z$ independent copies, data processing for $Z$ gives
+\[
+ H(X+abZ)\le H(X+aY+abZ)
+       \le H(X+aY)+H(Y+bZ)-H(Y).
+\]
+For invertible $a$, apply $a^{-1}$ and exchange the copies. This proves closure under inverses and
+the rational algebra operations, since it gives $(k I)^{-1}$ for every
+nonzero integer $k$.
+
+For an admissible $a$ one may also adjoin the projection onto $\im a^m$
+along $\ker a^m$. In these coordinates write $X=(Y,Z)$ and let $b$ be the
+invertible restriction of $a^m$ to its image. With an independent copy $X'$,
+\[
+ H(X)+o(N)=H(X+a^mX')=H(Z)+H(Y+bY'\mid Z)\ge H(Z)+H(Y).
+\]
+Conditioning further on $Y$ gives the last inequality. By \eqref{dp},
+$H(Y+Y')\le H(Y)+o(N)$. Thus $H(Y+Y',Z)\le H(X)+o(N)$, proving the
+projection admissible. We may iterate these operations.
+
+For any fixed $p\times q$ matrix $M$ over $A=A_B$ this yields
+\begin{equation}\label{mask}
+ H(X^{[p]}+M\widetilde X^{[q]})=pH(X)+o(N),
+\end{equation}
+where brackets denote independent copies and the tuples are independent.
+For each row, bound each successive increment by its separate increment
+using \eqref{dp}. Sum over rows and condition on the second tuple for the
+reverse bound.
+
+\sect{How entropy gives module weights}\label{weights}
+Continue with this $A$. All modules below are finite-dimensional on each
+factor over its specified field. They have finite presentations since each
+factor is finite-dimensional over that field. For a left module $W$ on $q$
+generators write the relations as rows of a matrix $R$ over $A$, with
+coefficients acting on the left. Thus $\Hom_A(W,T)$ consists of the
+assignments $z\in T^q$ with $Rz=0$. Define
+\begin{equation}\label{value}
+ \lambda(W)=\lim\frac{H(X^{[q]}\mid R X^{[q]})}{N}.
+\end{equation}
+Take one subsequence for all components and all such matrices. There are
+countably many, since the algebra closures use finite expressions in finitely
+many generators. The ratios are bounded for each $q$.
+
+\newpage
+\begin{lemma}\label{char}
+The value $\lambda$ is independent of presentation, additive on direct
+sums and satisfies $\lambda(A)=h_B$. For an exact sequence
+$W\to Y\to Z\to0$ one has
+\begin{equation}\label{exact}
+ 0\le \lambda(Y)-\lambda(Z)\le\lambda(W).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Redundant relations leave the conditioning unchanged. On adding a generator
+with definition $y=gx$, put $x=X^{[q]}$ and take an independent copy $y$
+of $X$. The change in the numerator is $H(X)-H(y-gx\mid Rx)=o(N)$,
+by \eqref{mask} and by conditioning further on $x$. Two presentations can
+be extended to the union of their generator lists by such definitions.
+On common generators the relation rows span the same left submodule.
+Block diagonal presentations give additivity, and a single free generator
+gives the value at $A$.
+
+Present $Y$ by $R$ on $q$ generators, put $x=X^{[q]}$, and express the
+images of generators of $W$ by rows of $G$ in those generators of $Y$. Then $Z$ has the additional relations $G$,
+so the difference in \eqref{exact} is the limit of $H(Gx\mid Rx)/N$.
+If $P$ presents $W$, then $PG=DR$ for a matrix $D$ over $A$. Let $x'$
+be an independent reference tuple with one copy per generator of $W$ and
+put $y'=Gx+x'$. We have
+\[
+ \begin{aligned}
+ H(Gx\mid Rx)&\le H(y'\mid Rx,Px')\\
+ &= H(y'\mid Rx)-H(Px')\le H(x')+o(N)-H(Px').
+ \end{aligned}
+\]
+For the first inequality condition further on $x'$. For the equality,
+$Px'$ is independent of $Rx$ and recovered from $(y',Rx)$ because
+$Py'=DRx+Px'$. The last step uses \eqref{mask}.
+Divide by $N$ and pass to the limit.
+\end{proof}
+
+\topic{Decomposition}
+Additivity and the upper bound in \eqref{exact} are the axioms of
+Crawley-Boevey's characters, here with real values
+\cite[Definition~3.1]{Krause}. We give the finite-type argument explicitly.
+List the indecomposables $T_j$ and put $F_j=F_{T_j}$,
+\[
+             b_j(W)=\dim_{F_j}\Hom_A(W,T_j).
+\]
+For each $i$ form a map $g_i:T_i\to Y_i'$ with one component for every
+basis vector of $\Hom_A(T_i,T_j)$ for $j\ne i$, and every basis vector of
+the nonunit ideal of $\End_A(T_i)$ for $j=i$. Use separate copies of the
+targets, with bases over the factor field. Maps across factors vanish.
+Put $Z_i'=\coker g_i$.
+
+To justify the ideal assertion, the eventual kernel and image decomposition
+on an indecomposable makes each endomorphism either invertible or nilpotent.
+A nonunit remains a nonunit upon multiplication on either side, by finite
+dimensionality. If two nonunits summed to a unit, multiplying by its inverse
+would express $1$ as the sum of two nonunits. Subtracting a nilpotent from
+$1$ gives a unit, a contradiction.
+
+\newpage
+Restriction along $g_i$ from $\Hom_A(Y_i',T_j)$ has kernel
+$\Hom_A(Z_i',T_j)$. Its image is all of $\Hom_A(T_i,T_j)$ for $j\ne i$
+and precisely the nonunit ideal for $j=i$. Indeed an invertible composite
+through a different indecomposable would split off $T_i$ there. Thus, with
+$r_i=\dim_{F_i}(\End_A(T_i)/\rad\End_A(T_i))>0$,
+\[
+ b_j(T_i)-b_j(Y_i')+b_j(Z_i')=\mathbf 1_{i=j}\,r_i.
+\]
+The $b_j$ are independent. They span the real space of additive functions
+since every module is a finite sum of indecomposables by induction on length.
+Indeed evaluation on the list of indecomposables is therefore injective on
+this space, whose dimension cannot exceed the size of the list.
+Consequently
+\begin{equation}\label{expand}
+ \lambda(W)=\sum_j c_{T_j}b_j(W),\qquad
+ c_{T_i}=\frac{\lambda(T_i)-\lambda(Y_i')+\lambda(Z_i')}{r_i}\ge0
+\end{equation}
+by Lemma~\ref{char}. Evaluation at $A$ gives \eqref{mass}. In components
+with at most one column simply put weight $h_B$ on the sole type $\Q$.
+
+\sect{The dimension bound at a receiver}\label{necessity}
+Fix $i$, $U\le V$ and a quotient map $P$ with kernel $U$. For each participating
+component put
+\[
+        k_B=\sum_{T\text{ in }B} c_T\dim_{F_T}K_{iT}(U),\qquad p=p_B .
+\]
+First suppose $B$ has at least two columns. For each $T$ take a basis of
+$K_{iT}(U)$ over $F_T$. Use one copy of $T$ per basis vector and let $W$
+be their direct sum. Assemble the basis vectors as a single tuple
+$z=(z_1,\ldots,z_p)\in W^p$, with the specified basis vector in its own
+summand. Choose a presentation $R$ for $W$ and rows $G$ representing
+the elements of $z$. We claim that
+\begin{equation}\label{evaluation}
+ \lambda(W)-\lambda(W/\textstyle\sum_\ell Az_\ell)=k_B.
+\end{equation}
+Indeed the corresponding difference for $b_j$ is the dimension of the
+image of $\Hom_A(W,T_j)$ under evaluation at $z$. Composing with any
+$T_j\to V$ shows that the image lies in $K_{iT_j}(U)$, by summing over
+the copies. Projections to the chosen copies of $T_j$ give its whole basis.
+Now apply \eqref{expand}.
+
+For a fresh tuple $x=X^{[q]}$ of reference copies, set $Y_B=Gx$,
+$Q_B=Rx$ and take an independent tuple $Z_B=X^{[p]}$. Adding the
+relations $G$ in \eqref{value} gives
+\[
+ H(Y_B\mid Q_B)/N\longrightarrow k_B,\qquad
+ H(Z_B+Y_B)\le p h_B N+o(N).
+\]
+The second bound is \eqref{mask}. Also $PL_{iB}Y_B$ is determined by $Q_B$.
+Every assignment in $\ker R$ defines a module map $W\to V$. Thus
+$PL_{iB}G$ vanishes on $\ker R$ and factors through $R$ as a real linear
+map. Only the matrices over $A$ in \eqref{value} need a common subsequence.
+The choice of the real quotient $P$ here is arbitrary.
+
+\newpage
+\topic{One column}
+A component with exactly one column has $p_B=1$ whenever
+it participates, since a user's own row and column are never adjacent.
+Its reference input $X$ has entropy $h_BN+o(N)$ unless the column is
+isolated, a case treated separately below. A map $\Q\to V$ may send $1$
+anywhere. Thus $k_B=h_B$ if $PL_{iB}=0$, and $k_B=0$ otherwise.
+For a nonisolated column use constant $Q_B$ and choose
+\[
+ (Y_B,Z_B)=
+ \begin{cases}
+ (X,0)&\text{if } PL_{iB}=0,\\
+ (0,X)&\text{otherwise}.
+ \end{cases}
+\]
+The preceding two entropy estimates and the determination by $Q_B$
+still hold. In particular $PL_{iB}Z_B$ has the reference observation law
+even in the first case. No doubling estimate is needed for this column.
+
+\topic{Combining the components}
+Take independent triples $(Y_B,Q_B,Z_B)$ for
+the nonisolated components at $i$. Concatenate them as $Y,Q,Z$, with
+$L$ the corresponding block map. Then $Z$ is independent of $(Y,Q)$
+and $Q$ determines $PLY$. It follows that
+\[
+ \begin{aligned}
+ H(Y\mid Q)&\le H(Z+Y\mid Q,PLZ)\\
+ &=H(Z+Y\mid Q)-H(PLZ)\\
+ &\le \sum_B p_B h_B N-H(PLZ)+o(N).
+ \end{aligned}
+\]
+For the inequality in the first line condition further on $Z$. For the equality,
+recover $PLZ$ from $Q,Z+Y$. The left side divided by $N$ tends to $\sum_B k_B$.
+
+If both vertices are nonisolated, take all participating components.
+By Section~\ref{admit}, $H(PLZ)=H(PO_i)+o(N)$, also when both reference
+copies come from one component. Since $\sum_B p_B h_B=m$, \eqref{project}
+gives $\sum_B k_B\le\dim U$.
+
+\topic{Isolated column}
+Suppose the row is nonempty but the user's column is
+isolated. Apply the bound just proved using the row component alone, so
+$H(PLZ)=H(PS_i)+o(N)$. By data processing,
+\[
+ H(PO_i)-H(PS_i)\le I(X_i;O_i)=d_iN+o(N).
+\]
+When $PD_i=0$ the left side vanishes. The isolated column contributes
+$d_i$ precisely in this case and zero otherwise. Using \eqref{project} and
+$h_{B_i}=m-d_i$ gives \eqref{budget} in both cases.
+
+\topic{Isolated row}
+At $U=V$ the test is automatic. Otherwise the row contributes
+zero. For a nonisolated column apply the bound to that column alone, with
+$H(PLZ)=H(PD_i X_i)+o(N)$. Since $O_i=D_i X_i$, its entropy is at least
+$d_iN-o(N)$, and complementing $P$ by original coordinates loses at most
+$(\dim U)N$. This gives $k_{C_i^*}\le\dim U$. If both vertices are isolated,
+the only requirement is $d_i\le\rk D_i$, since the column contributes only
+when $\im D_i\subseteq U$. A maximal independent set of rows of $D_i$
+determines $O_i$, proving this last bound and completing necessity.
+
+\newpage
+\sect{A rank estimate for simultaneous constructions}\label{ranklemma}
+We need a bounded error version of the connection between shrunk subspaces
+and ranks of block matrices in noncommutative rank theory. See Ivanyos,
+Qiao and Subrahmanyam \cite[Sections~1 and 2]{IQS} for context. We include
+the argument to specify the field, the quantifier in $n$ and the use of shared
+parameters.
+
+\begin{lemma}\label{stack}
+Let $\cS$ be a space of linear maps $\Q^a\to\Q^b$ over $\Q$. Denote the
+span of $\{Sx:S\in\cS,\, x\in J\}$ by $\cS(J)$. Suppose
+\[
+                 \dim_\Q\cS(J)\ge\dim_\Q J\quad (J\le\Q^a).
+\]
+Then for each $n\ge1$ some $n\times n$ block array with entries in $\cS$
+has kernel dimension at most $a^2$. For finitely many such families given
+by linear functions of a common list of rational parameters, one array of
+parameter choices works simultaneously, with the corresponding bound
+for each family.
+\end{lemma}
+\begin{proof}
+The condition persists over $\C$. Indeed the defect
+$\dim J-\dim\cS(J)$ over $\C$ has a unique largest maximizing subspace.
+Sums of maximizers are maximizers by the dimension formula, since
+$\cS(J\cap J')\subseteq\cS(J)\cap\cS(J')$ and images of sums add.
+Every automorphism of $\C$ over $\Q$ fixes this largest maximizer, so its
+unique reduced row echelon basis is rational. To see why the fixed field
+is $\Q$, recall that a nonrational algebraic element has a distinct conjugate, and a transcendental
+element can be included in a transcendence basis and moved by translation.
+In either case extend the field isomorphism to the algebraic closure, using
+a common transcendence basis over the algebraic numbers in the first case.
+Thus a positive defect would already occur over $\Q$.
+
+Use $M$ independent indeterminates for the array parameters, a separate list
+per block, realized by algebraically independent complex numbers. If the
+kernel has dimension $k$, form a vector $x$ in a kernel basis over the
+parameter field, with $k$ new algebraically independent coefficients.
+The joint transcendence degree of the parameters and $x$ is $M+k$, since
+the coefficients can be recovered from them.
+
+Write $x=(x_1,\ldots,x_n)$ with $x_j\in\C^a$, and let $e$ be the
+dimension of $J=\operatorname{span}_{\C}\{x_1,\ldots,x_n\}$. The coordinates of $x$ have transcendence degree at most $ae+ne$
+by specifying a basis and expansion coefficients. Over the field generated
+by these coordinates the kernel equations impose at least $ne$ independent
+linear conditions on the parameters. Indeed each block row has separate
+parameters. On $x$ its values as those parameters vary fill
+\[
+       \sum_{j=1}^n\{S x_j:S\in\cS_{\C}\}=\cS_{\C}(J),
+\]
+of dimension at least $e$. Ranks agree under field extension. Hence
+\[
+ M+k\le ae+ne+(M-ne),\qquad k\le ae\le a^2 .
+\]
+For each family the required rank is witnessed by a nonzero minor polynomial
+(use $1$ for a vacuous bound). Their product is nonzero in the common
+parameters and has a nonzero evaluation over the infinite field $\Q$.
+\end{proof}
+
+\newpage
+\sect{Constructing finite inputs}\label{build}
+Suppose \eqref{mass}--\eqref{budget} hold. Only a finite list of modules
+is needed in each component for this direction. They can be any
+finite-dimensional modules of the factors, extended by zero. We use neither
+indecomposability nor finite representation type here.
+
+\topic{Coefficient spaces}
+Fix $\eps>0$ and a basis over $F_T$ in each $T$. Take a
+nonzero finite-dimensional rational space $E_T\subseteq F_T$ and an
+enlargement $E_T^+$ containing $E_T$ and its multiples by every matrix
+entry of the actions of the component's cross gains in that basis, with
+\[
+ t_T=\dim_\Q E_T,\qquad \dim_\Q E_T^+\le (1+\eps)t_T .
+\]
+Indeed rational spans of monomials of degree at most $j$ in a finite list
+of commuting elements grow at most polynomially in $j$. At some consecutive
+degrees the dimension ratio is at most $1+\eps$. Include the constant
+monomial. Write $\cT_T\subset T$ for the space of vectors with coordinates
+in $E_T$ and $\cT_T^+$ for its enlargement.
+
+Choose a real basis $(f_{T,b})_b$ of $\Hom_{A_B}(T,V)$. For a slot of
+type $T$ the transmitted vector for $z\in\cT_T$ is
+\begin{equation}\label{seed}
+                  \sum_b w_b f_{T,b}(z).
+\end{equation}
+Take each $w_b$ freely in one rational space $W_0\subset\R$ of dimension
+$L_0$. Choose $W_0^+\supseteq W_0$ of dimension at most $(1+\eps)L_0$
+containing the products of $W_0$ by every scalar coordinate of $f_{T,b}(z)$,
+$g_{ij} f_{T,b}(z)$ and $D_i f_{T,b}(z)$ for the relevant gains and
+rational basis vectors $z$ of $\cT_T$. Apply the monomial argument in $\R$
+to this finite list. We may make $L_0$ arbitrarily large by taking direct
+sums of scaled copies of the two spaces, using multipliers independent
+over the countable field generated by the list and the original bases.
+
+Use
+\[
+ b_T=\lfloor L_0 c_T/t_T\rfloor,\qquad
+ M_B=\bigoplus_{T\text{ in }B}\cT_T^{\,b_T},\qquad q_B=\dim_\Q M_B .
+\]
+Then $L_0 h_B-\sum_T a_T t_T\le q_B\le L_0 h_B$. Add the vectors
+\eqref{seed} over slots to obtain a map $\Phi_B:M_B\to V$. Coefficients
+are independent parameters across slots and components. Every transmitter
+in $B$ uses the same map on its own message.
+
+\topic{Two formal messages}
+At receiver $i$ consider all maps
+\[
+ (x,y)\longmapsto \Phi_{B_i}(x)+D_i\Phi_{C_i^*}(y)
+             \quad\text{into }(W_0^+)^m .
+\]
+Use two separate messages even if the maps coincide, and include a formal
+reference message $x$ even at an empty row. The maps depend linearly
+over $\Q$ on the coordinates of the coefficients in a basis of $W_0$.
+
+\newpage
+\topic{Verifying the rank hypothesis}
+Let $J$ be a rational subspace of the
+two-message domain. For each participating component, group corresponding
+slots across its $p_B$ appearances. Take $U$ to be the real span of all vectors
+\[
+           L_{iB} f_{T,b}^{[p_B]}(z)
+\]
+as $z$ runs over the projections of $J$ to these grouped slots, and $B,T,b$
+vary. Every such projection lies in $K_{iT}(U)$ by linearity in $f$. An
+$F_T$-subspace of dimension $k$ meets the coordinate box over $E_T$ in
+rational dimension at most $kt_T$, since some $k$ coordinates give an
+injection on that subspace. Summing over slots gives
+\[
+ \dim_\Q J\le\sum_{B,T}b_T t_T\dim_{F_T}K_{iT}(U)
+         \le L_0\dim_\R U .
+\]
+Conversely the rational span of all images of $J$ contains $W_0$ times
+each of the displayed vectors. Activate only the corresponding coefficient
+in its slot. Select a real basis of $U$ from those vectors. Its copies of
+$W_0$ are independent over $\Q$, proving the hypothesis of Lemma~\ref{stack}.
+
+\topic{Stacking}
+Use the lemma for all receivers with one $n\times n$ array of
+coefficient lists. It defines maps $M_B^n\to V^n$ by block multiplication.
+Put $B=B_i$, $C=C_i^*$. The sum of the reference and desired images has
+rational dimension at least $n(q_B+q_C)-(q_B+q_C)^2$. Enlarge the reference
+domain by replacing $\cT_T$ by $\cT_T^+$ in every slot. Its image now
+has dimension at most $(1+\eps)nq_B$ and contains all actual interference,
+since each $f_{T,b}$ intertwines the gain action and the real coefficients
+commute with the gains. Thus the dimension gained by adding the desired
+image to the actual interference is at least
+\begin{equation}\label{inc}
+               n q_C-(q_B+q_C)^2-\eps n q_B .
+\end{equation}
+Indeed dimension gain only decreases when the interfering space grows.
+This also covers the zero interference space.
+
+\topic{One use and finite alphabets}
+Combine the $n$ outputs by a common real
+linear combination applied at each transmitter. Take its coefficients
+independent over the countable field generated by the entries of bases of
+the finitely many image spaces and the channel coefficients. This preserves
+all relevant rational ranks. Each actual scalar output has rational rank
+at most $n(1+\eps)L_0$.
+
+Use independent uniform integer boxes of side $M$ in rational bases of
+the stacked messages. An image of rational rank $r$ has entropy
+$r\log_2 M+O(1)$. Condition on all but $r$ independent columns for the
+lower bound. For the upper bound clear fixed denominators in an image
+basis, leaving $O(M)$ choices per coordinate. Apply this to totals and
+interferences in \eqref{formula}. For all $d_i>0$ take $\eps$ small, then $L_0$ and $n$
+large enough that \eqref{inc} is positive. In the closure, letting $M\to\infty$
+and then $n\to\infty$ gives simultaneous lower bounds
+$(q_C-\eps q_B)/((1+\eps)L_0)$. As $L_0\to\infty$ at fixed $\eps$, the
+rounding losses divided by $L_0$ vanish. Letting $\eps\downarrow0$ gives
+$h_C=d_i$. Zero targets need no estimate. This proves Theorem~\ref{main}.
+
+\newpage
+\sect{When idempotents suffice}\label{simple}
+Suppose each component algebra is a product
+$A_B=\prod_s M_{\ell_s}(\Delta_s)$, where the division ring $\Delta_s$
+has finite dimension $\delta_s$ over its centre $F_s$. Indices $s$ are
+local to $B$. Use weights $w_{Bs}\ge0$ and define, for an idempotent
+$E\in M_p(A_B)$,
+\[
+ \sum_s \ell_s w_{Bs}=h_B,\qquad
+ \tau_B(E)=\sum_s w_{Bs}\rk_{\Delta_s} E_s .
+\]
+The rank on the right is the dimension of the right column space in
+$\Delta_s^{p\ell_s}$. Unmarked ranks below are real ranks in the given
+action on $V$.
+
+\begin{corollary}\label{idempotents}
+For an edge-saturating tuple the test is equivalent to the existence of
+these weights with the following inequalities at every $i$, writing
+$B=B_i$ and $C=C_i^*$.
+\begin{align*}
+ B=C:\quad &\rk([I\ \ D_i]E)\ge\tau_B(E)
+      &&(E\in M_2(A_B)),\\
+ B\ne C:\quad &\rk[E\ \ D_iG]\ge\tau_B(E)+\tau_C(G)
+      &&(E\in A_B,\ G\in A_C).
+\end{align*}
+All variables $E,G$ in these tests range over idempotents.
+\end{corollary}
+\begin{proof}
+The unique indecomposable for a factor is the column $T_s=\Delta_s^{\ell_s}$.
+Indeed matrix units identify the diagonal parts of a module, and a left
+$\Delta_s$-basis of its first part gives a decomposition into columns.
+Set $w_{Bs}=\delta_s c_{T_s}$, giving exactly the displayed mass condition.
+
+The space $K_{iT_s}(U)$ is a right $\Delta_s$-space by precomposition with
+right multiplications. Given a block idempotent $E$, let $U$ contain its
+received image $\im(L_{iB}E)$. Then $\im E_s\subseteq K_{iT_s}(U)$,
+since applying $f$ on all coordinates commutes with $E$. Taking $U$ to
+be the sum of the received images over the participating components,
+\eqref{budget} proves the stated rank tests.
+
+Conversely, for fixed $U$ take $E_s$ projecting onto $K_{iT_s}(U)$ over
+$\Delta_s$ in each factor and assemble the component idempotents.
+Then $\im(L_{iB}E)\subseteq U$. Indeed $V$ is the sum of the images
+of the maps $T_s\to V$ by the same matrix unit argument, now allowing
+infinite bases. For $V^{p_B}$ one can use those same maps coordinatewise,
+putting zeros in unused coordinates. Applying $E$ first on the corresponding
+tuples gives the required inclusion by the definition of $K_{iT_s}(U)$.
+The rank tests now give \eqref{budget}.
+\end{proof}
+
+For $m=1$ the algebra is the field generated by the normalized cross gains
+of the component. At the half point a shared component fails exactly when
+$D_i$ belongs to that field, since a nonzero column $(a,b)$ can then satisfy
+$a+D_i b=0$. For separate components the only obstruction is $D_i=0$.
+This recovers \cite[Theorem~5]{G}.
+
+\newpage
+\sect{Nilpotent chains and a two-antenna obstruction}\label{example}
+Suppose the graph is connected and its algebra is $F[x]/(x^r)$ with $F$
+acting by real scalars and $x$ acting as a nilpotent $J$ of index $r$.
+The Jordan basis theorem over $F$ gives indecomposables
+$T_k=F[x]/(x^k)$ for $1\le k\le r$. A map $T_k\to V$ may send $1$ to
+any vector in $\ker J^k$. At the half point the complete test is therefore
+$\sum_k k c_k=m/2$, $c_k\ge0$, and
+\[
+ \sum_{k=1}^r c_k\dim_F
+ \{(a,b)\in T_k^2:(a(J)+D_i b(J))\ker J^k\subseteq U\}
+ \le\dim_\R U .
+\]
+The expressions are independent of polynomial representatives on $\ker J^k$.
+The real action can have several Jordan blocks of different sizes.
+
+\begin{proposition}\label{gap}
+Take three users, $m=2$, $J=e_{12}$ and every cross gain equal to $I$
+except $g_{32}=-I+J$. Set
+\[
+ D_1=\operatorname{diag}(\sqrt2,1),\qquad D_2=D_3=\sqrt2 I .
+\]
+At the half point the inequalities $\rk([I\ \ D_i]E)\ge \rk(E)/2$ hold
+for all idempotents over the component algebra in two arguments.
+The module test fails and every achievable tuple satisfies
+$d_1+d_2+d_3\le14/5$.
+\end{proposition}
+\begin{proof}
+The unit edges form a spanning tree of the six-cycle. The algebra
+$A=\Q[J]$ has $J^2=0$. Reduce $E\in M_2(A)$ modulo $J$. Ranks zero and
+two force $E=0$ and $E=I$, respectively, since the ideal is square zero
+(apply this to $I-E$ in the second case). In rank one, lift bases of the
+image and kernel by applying $E$ and $I-E$ to lifts of the two vectors.
+The resulting matrix is invertible over $A$, since its determinant has
+nonzero constant term. Hence $\rk(E)=2$ over $\R$, and its image is
+generated on $V$ by one column $(a,b)$ with rational constant terms
+$a_0,b_0$ not both zero. The upper left entry of $a+D_i b$ is
+$a_0+\sqrt2 b_0\ne0$, giving the required rank one lower bound.
+
+At receiver one let $U=\R e_1$. All of $T_1^2$ maps into $U$ since
+$\ker J=U$ and $D_1$ preserves $U$. On $T_2^2$ the only constraint is
+$a_0+b_0=0$. Thus \eqref{mass} and \eqref{budget} require
+\[
+       c_1+2c_2=1,\qquad 2c_1+3c_2\le1 .
+\]
+The latter left side is at least $3/2$. The idempotent inequalities miss this
+obstruction outside the semisimple case.
+
+\topic{A uniform gap}
+We prove the numerical bound directly from \eqref{formula}.
+Write $A,B,C$ now for the independent inputs and $a,b,c$ for their second
+coordinates. Divide entropies and mutual informations by $N>0$ for the
+rest of the proof. Write $h_i$ for user $i$'s input entropy and put
+\[
+ u=H(B+C),\quad v=H(A+C),\quad w=H(A-B+JB),\quad t=H(a+b+c).
+\]
+\newpage
+We first claim
+\begin{equation}\label{first}
+ H(a+c)+H(b)\le H(A+C+JB)\le v+(u-h_3)+(w-h_1).
+\end{equation}
+For the lower bound retain the second coordinate $a+c$ and condition
+the first coordinate further on $A,C$. What remains random is $b$.
+For the upper bound observe that $B+C$ and $A-B+JB$ are conditionally
+independent given $B$. Their sum gives $A+C+JB$, so
+\[
+ \begin{aligned}
+ H(A+C+JB)-v
+ &= I(B;A+C+JB)\\
+ &\le I(B;B+C,A-B+JB)\le u+w-h_3-h_1 .
+ \end{aligned}
+\]
+Projection onto the second coordinate and \eqref{dp} give
+\begin{equation}\label{next}
+ t\le H(a+c)+u-h_3,\qquad t\le H(b)+u-h_2+v-h_3.
+\end{equation}
+For the first inequality add $b$ to $c$ with independent noise $a$.
+For the second add $c$ to $b$, then add $a$ with $b$ as noise on $c$.
+At receiver one the second coordinate of the total is $a+b+c$, so
+$s_1+u\le1+t$. Adding \eqref{first} and \eqref{next} gives
+\[
+ 2(s_1+u-1)\le 2t\le 3u+2v+w-h_1-h_2-3h_3 .
+\]
+Cancel $2u$, then use $h_i\ge s_i$ and $(u,v,w)\le(2-s_1,2-s_2,2-s_3)$
+coordinatewise. This yields $4s_1+3s_2+4s_3\le10$. Add the pair bounds
+for $(1,2)$ and $(2,3)$ to get $5(s_1+s_2+s_3)\le14$. The inequality
+passes to the boxes and closure in \eqref{formula}.
+\end{proof}
+
+\topic{Scope and checks}
+We do not claim sharpness of $14/5$. The script
+\texttt{check/check.py} verifies the two dimensions and the linear combination
+of inequalities in Proposition~\ref{gap} by exact arithmetic. The entropy
+inequalities and general criterion have written proofs. The whole-region
+test requires invertible direct links and excludes cross links of intermediate rank.
+
+\topic{Provenance}
+Developed and written with OpenAI Codex under Mack Grenfell's
+direction. AI checks only. No human mathematical review or peer review.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{G} M. Grenfell, \href{https://github.com/macklpgr/constant-interference/releases/tag/v1.0.0}{Degrees of freedom for every constant real Gaussian interference channel},
+preprint, 2026, v1.0.0, Theorems~1 and~5.
+\bibitem{Gul} R. G\"ul, D. Stotz, S.~A. Jafar, H. B\"olcskei and S. Shamai (Shitz),
+Canonical conditions for $K/2$ degrees of freedom,
+\href{https://arxiv.org/abs/2006.02310v1}{arXiv:2006.02310v1} (2020).
+\bibitem{IQS} G. Ivanyos, Y. Qiao and K.~V. Subrahmanyam,
+Non-commutative Edmonds' problem and matrix semi-invariants,
+\href{https://arxiv.org/abs/1508.00690v2}{arXiv:1508.00690v2} (2016).
+\bibitem{Krause} H. Krause, Abelian length categories of strongly unbounded type,
+\href{https://arxiv.org/abs/1301.6665v1}{arXiv:1301.6665v1} (2013), Section~3.
+\bibitem{SBV} D. Stotz and H. B\"olcskei,
+\href{https://doi.org/10.1109/TIT.2016.2536666}{Degrees of freedom in vector interference channels},
+\emph{IEEE Trans. Inform. Theory} \textbf{62} (2016), 4172--4197.
+See also their \href{https://www.mins.ee.ethz.ch/research/downloads/dof_addendum.pdf}{addendum} (18 May 2016), \S III.E.
+\bibitem{SBE} D. Stotz and H. B\"olcskei,
+\href{https://doi.org/10.1109/TIT.2016.2593635}{Characterizing degrees of freedom through additive combinatorics},
+\emph{IEEE Trans. Inform. Theory} \textbf{62} (2016), 6423--6435.
+\bibitem{ZW} M. Zamanighomi and Z. Wang, Multiple-antenna interference network
+with receive antenna joint processing and real interference alignment,
+\href{https://arxiv.org/abs/1304.4567v2}{arXiv:1304.4567v2} (2014).
+\end{thebibliography}
+\end{document}
