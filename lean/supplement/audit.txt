@@ -1,0 +1,10 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Mimo.Weights.shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.tao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.shared_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.shared_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.shared_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.six_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.three_t_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.Experiment.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimo.sum_dof' depends on axioms: [propext, Classical.choice, Quot.sound]

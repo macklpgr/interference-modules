@@ -16,6 +16,10 @@ Run `python3 -B check/check.py` with Python 3.9 or later. It checks the two modu
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
+## Additional Lean checks
+
+Lean now derives 74/27 from arbitrary independent finite input laws. The proof includes the shared-input estimates, Tao’s sum–difference inequality, normalization and passage to the closure. Applying this bound to the Gaussian channel still uses the finite-entropy formula in the constant interference paper. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
 ## Provenance
 
 OpenAI Codex developed the arguments and wrote the paper under Mack Grenfell’s direction. The manuscript has received AI checks. No human mathematical verification or peer review is claimed. Corrections and references to prior work are welcome in [Issues](https://github.com/macklpgr/interference-modules/issues).
